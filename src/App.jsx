@@ -5,7 +5,7 @@ import Login from "./components/Login/Login";
 function App() {
   return (
     <>
-      <GoogleOAuthProvider clientId="885885580401-oh7ku9qnsg7ossanteh89l5ccrmi9mfe.apps.googleusercontent.com">
+      <GoogleOAuthProvider clientId="608677016288-s917p8munr9ciiu5e1aaii16v6i9v4iv.apps.googleusercontent.com">
         <LoginProvider>
           <Login />
         </LoginProvider>
