@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react()],
 
     server: {
-      port: 443,  // پورت دلخواه تو
+      port: 44836,  // پورت دلخواه تو
     }
 })
