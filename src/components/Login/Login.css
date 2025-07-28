@@ -1,0 +1,18 @@
+.Login {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.Loginbtn {
+  margin: 0.2rem;
+  padding: 0.3rem;
+  width: 200px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  height: fit-content;
+}
+.user-info {
+  flex-direction: column;
+}
