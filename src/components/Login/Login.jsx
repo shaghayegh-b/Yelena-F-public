@@ -1,42 +1,43 @@
-import { useGoogleLogin } from "@react-oauth/google";
-import { memo } from "react";
-import "./Login.css";
-import useLogin from "../../context/LoginProvider/useLogin";
+// ./components/Login.tsx
+import React from "react";
 
-function Login() {
+const BACKEND_EXTERNAL_LOGIN_URL = "https://freebridge.ir/api/AuthGoogle/ExternalLogin";
 
-const { loginUser ,isLogin,logoutUser} = useLogin();
-console.log(isLogin);
+export default function Login() {
+  const handleGoogleLogin = () => {
+    window.location.href = BACKEND_EXTERNAL_LOGIN_URL;
+  };
 
-  const handleLogin = useGoogleLogin({
-    onSuccess: (tokenResponse) => {
-      loginUser(tokenResponse.access_token);
-    },
-    onError: (error) => {
-      console.error("Google login error:", error);
-    },
-    flow: "implicit", // چون فقط GET داریم و از access_token مستقیم استفاده می‌کنیم
-  });
   return (
-    <><div className="Login">
-      {!isLogin ? (
-        <button className="Loginbtn" onClick={handleLogin}>
-          ورود با گوگل
-        </button>
-      ) : (
-        <>
-          <div className="user-info Login">
-            <img src={isLogin.picture} alt="profile" width={50} />
-            <p>سلام {isLogin.name}</p>
-            <p>{isLogin.email}</p>
-            <button className="Loginbtn" onClick={logoutUser}>
-              خروج
-            </button>
-          </div>
-        </>
-      )}</div>
-    </>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        fontFamily: "sans-serif",
+      }}
+    >
+      <h1>ورود به سایت</h1>
+      <button
+        onClick={handleGoogleLogin}
+        style={{
+          margin : "10vh",
+          padding: "12px 24px",
+          fontSize: "16px",
+          borderRadius: "8px",
+          border: "none",
+          backgroundColor: "#4285F4",
+          color: "#fff",
+          cursor: "pointer",
+          boxShadow: "0 4px 10px rgba(0, 0, 0, 0.1)",
+          transition: "0.3s",
+        }}
+        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#3367D6")}
+        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#4285F4")}
+      >
+        ورود با گوگل
+      </button>
+    </div>
   );
 }
-
-export default memo(Login);
