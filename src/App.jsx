@@ -1,16 +1,17 @@
-import { GoogleOAuthProvider } from "@react-oauth/google";
-import LoginProvider from "./context/LoginProvider/LoginProvider";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./components/Login/Login";
+import AuthCallback from "./components/Login/AuthCallback";
+import Dashboard from "./components/Login/Dashboard";
 
 function App() {
   return (
-    <>
-      <GoogleOAuthProvider clientId="608677016288-s917p8munr9ciiu5e1aaii16v6i9v4iv.apps.googleusercontent.com">
-        <LoginProvider>
-          <Login />
-        </LoginProvider>
-      </GoogleOAuthProvider>
-    </>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/auth/callback" element={<AuthCallback />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    </Router>
   );
 }
 
