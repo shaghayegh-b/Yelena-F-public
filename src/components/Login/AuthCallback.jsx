@@ -1,10 +1,12 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { useLogin } from "../../context/LoginProvider/LoginProvider";
 
 export default function AuthCallback() {
+  const { token, setToken, exitLogin } = useLogin();
+
   const location = useLocation();
   const [error, setError] = useState(null);
-    const [token, setToken] = useState(null);
   const [success, setSuccess] = useState(false);
 
   const called = useRef(false);
@@ -88,6 +90,7 @@ export default function AuthCallback() {
               })
                 .then((res) => {
                   if (!res.ok) throw new Error("خروج با خطا مواجه شد");
+                  exitLogin();
                   window.location.href = "/"; // بعد از خروج، بازگشت به صفحه ورود
                 })
                 .catch((err) => {
