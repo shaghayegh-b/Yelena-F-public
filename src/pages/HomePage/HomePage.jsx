@@ -1,18 +1,27 @@
+import iconCreatetoken from "../../assets/img/iconCreatetoken.png";
+import iconPorofile from "../../assets/img/iconPorofile.png";
+import BugReport from "../../assets/img/BugReport.png";
+import Leaderboard from "../../assets/img/Leaderboard.png";
+import keyboard_arrow_down from "../../assets/img/keyboard_arrow_down.png";
+import keyboard_arrow_down_white from "../../assets/img/keyboard_arrow_down_white.png";
+
 function HomePage() {
   return (
     <div className=" h-screen w-screen flex flex-col text-white">
       {/* header */}
-      <header className="w-full py-[15px] px-[20px] bg-[#0B0F2A] flex justify-between items-center">
+      <header className="w-full border-b-[6px] border-b-[#1e1e2e] py-[15px] px-[20px] bg-[#0B0F2A] flex justify-between items-center">
         <h2 className="font-bold">Logo</h2>
         <div className="flex items-center gap-[10px]">
-          <button className=" bg-gray-400 py-[5px] px-[15px] rounded-xl  ">
-            Switch Network
+          <button className="flex items-center   text-[#1cd6ce] py-[5px] px-[15px] rounded-xl  ">
+            <img src={keyboard_arrow_down} alt="" className="w-[25px]" /> Switch
+            Network
           </button>
-          <button className=" bg-gray-400 py-[5px] px-[15px] rounded-xl  ">
-            Connect with Google
-          </button>
-          <button className=" bg-gray-400 py-[5px] px-[15px] rounded-xl  ">
+          <button className="flex items-center  text-[#1cd6ce] border-[1px] border-[#1cd6ce] py-[5px] px-[15px] rounded-xl  ">
+            <img src={keyboard_arrow_down} alt="" className="w-[25px]" />
             Connect Wallet
+          </button>
+          <button className=" bg-[#0875CC] py-[5px] px-[15px] rounded-xl  ">
+            Connect with
           </button>
         </div>
       </header>
@@ -20,30 +29,52 @@ function HomePage() {
       {/* main content */}
       <div className="flex flex-1 ">
         {/* sidebar */}
-        <aside className="px-[20px]  overflow-hidden w-1/4 bg-[#383838] py-6 flex flex-col justify-start">
-          <ul>
+        <aside className="px-[20px]  overflow-hidden w-1/5 bg-[#0B0F2A] py-6 flex flex-col justify-start">
+          <ul className="flex flex-col gap-[20px]">
             <li>
-              <a href="#"> Create Token</a>
+              <a href="#" className="flex items-center gap-[9px]">
+                {" "}
+                <img src={iconCreatetoken} alt="" className="w-[25px]" /> Create
+                Token
+              </a>
             </li>
             <li>
-              <a href="#">Profile</a>
+              <a href="#" className="flex items-center gap-[9px]">
+                <img src={iconPorofile} alt="" className="w-[25px]" /> Profile
+              </a>
             </li>
-
+            <li>
+              <a href="#" className="flex items-center gap-[9px]">
+                <img src={BugReport} alt="" className="w-[25px]" /> Bug Report
+              </a>
+            </li>
+            <li>
+              <a href="#" className="flex items-center gap-[9px]">
+                <img src={Leaderboard} alt="" className="w-[25px]" />{" "}
+                Leaderboard
+              </a>
+            </li>
           </ul>
         </aside>
         {/* main content */}
-        <main className="flex-1 overflow-y-auto flex flex-col justify-center items-center p-10 bg-white">
-          <h2 className="text-2xl font-bold text-center mb-4">
-            Create Your Own Token in Minutes
-          </h2>
-          <p className="text-gray-600 text-center max-w-md mb-6">
-            Easily create and launch your own crypto token without writing a
-            single line of code — fully customizable, secure, and deployable on
-            multiple blockchains like Ethereum, BNB Chain, and more.
+        <main className="flex-1 overflow-y-auto flex flex-col p-[30px]">
+          <h1 className="text-[230%] text-[#1cd6ce] mb-[13px]">
+            Comperhensive <br />
+            Tokenization <br /> Platform on <br /> Sonic Network
+          </h1>
+          <p className=" text-left max-w-md mb-[13px]">
+            From creation and airdrops to initial <br />
+            offerings and swape everythings in <br />
+            on place on sonic Network.
           </p>
-          <button className="bg-gray-800 text-white px-5 py-2 rounded hover:bg-gray-900">
-            Connect Wallet
-          </button>{" "}
+          <div className="flex gap-[10px]">
+            <button className="bg-[#0875CC]  px-5 py-2 rounded hover:bg-gray-900 flex items-center gap-[5px]">
+              <img src={keyboard_arrow_down_white} alt="" className="w-[12px]" />Connect Wallet
+            </button>
+            <button className=" text-[#1cd6ce] px-5 py-2 rounded hover:bg-gray-900">
+              Learn More
+            </button>
+          </div>
         </main>
       </div>
     </div>
