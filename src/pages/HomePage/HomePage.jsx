@@ -11,13 +11,13 @@ function HomePage() {
         <h2 className="font-bold">Logo</h2>
         <div className="flex items-center gap-[10px]">
           <button className="flex items-center   text-[#1cd6ce] py-[5px] px-[15px] rounded-xl  ">
-            <MdKeyboardArrowDown size="1.7em" color="#1cd6ce" /> Switch Network
+            Switch Network
           </button>
-          <button className="flex items-center  text-[#1cd6ce] border-[2px] border-[#1cd6ce] py-[4px] px-[14px] rounded-sm  ">
-            Connect Wallet
+          <button className="flex items-center  text-[#1cd6ce] border-[1px] border-[#2b5553] py-[4px] px-[14px] rounded-sm  ">
+            Connect with Google
           </button>
           <button className=" bg-[#0875CC] py-[5px] px-[15px] rounded-sm  ">
-            Connect with Google
+            Connect Wallet
           </button>
         </div>
       </header>
@@ -54,8 +54,8 @@ function HomePage() {
         {/* main content */}
         <main className="flex-1 overflow-y-auto p-[30px]  flex items-center justify-center">
           <div className=" flex items-center justify-center w-full">
-            <div className="w-[37%] flex flex-col items-center justify-center">
-              <h1 className="text-[230%] text-[#1cd6ce] mb-[13px]">
+            <div className="w-[37%] flex flex-col items-baseline justify-center">
+              <h1 className="text-[275%] text-[#1cd6ce] mb-[13px]">
                 Comperhensive <br />
                 Tokenization <br /> Platform on <br /> Sonic Network
               </h1>
