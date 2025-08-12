@@ -1,36 +1,31 @@
 // src/context/LoginProvider.jsx
-import React, { useState } from "react";
-import axios from "axios";
-import LoginContext from "./LoginContext";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
-const LoginProvider = ({ children }) => {
-  const [isLogin, setIsLogin] = useState(null);
+const LoginContext = createContext();
 
-  const loginUser = async (token) => {
-    try {
-      const { data } = await axios.get(
-        `https://freebridge.ir/api/AuthGoogle/CheckToken?access_token=${token}`
-      );
-      setIsLogin(data);
-    } catch (error) {
-      console.error("Login error:", error.response?.data || error.message);
+export function LoginProvider({ children }) {
+  const [token, setToken] = useState(() => {
+    return localStorage.getItem("token") || null;
+  });
+
+  useEffect(() => {
+    if (token) {
+      localStorage.setItem("token", token);
+    } else {
+      localStorage.removeItem("token");
     }
-  };
+  }, [token]);
 
-  const logoutUser = async () => {
-    try {
-      await axios.get("https://freebridge.ir/api/AuthGoogle/Logout");
-      setIsLogin(null);
-    } catch (error) {
-      console.error("Logout error:", error.response?.data || error.message);
-    }
-  };
-
+  function exitLogin() {
+    setToken("");
+  }
   return (
-    <LoginContext.Provider value={{ isLogin, loginUser, logoutUser }}>
+    <LoginContext.Provider value={{ token, setToken, exitLogin }}>
       {children}
     </LoginContext.Provider>
   );
-};
+}
 
-export default LoginProvider;
+export function useLogin() {
+  return useContext(LoginContext);
+}
