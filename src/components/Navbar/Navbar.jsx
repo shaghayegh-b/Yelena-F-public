@@ -1,5 +1,5 @@
 import { memo } from "react"
-
+import IconGoogle from "../../assets/IconNavbar/googleicon.png"
 function Navbar() {
     return(
         <>
@@ -7,12 +7,12 @@ function Navbar() {
         <h2 className="font-bold">Logo</h2>
         <div className="flex items-center gap-[10px]">
           <button className="flex items-center   text-[#1cd6ce] py-[5px] px-[15px] rounded-xl  ">
-            Switch Network
+            Sonic Network
           </button>
-          <button className="flex items-center  text-[#1cd6ce] border-[1px] border-[#2b5553] py-[4px] px-[14px] rounded-sm  ">
-            Connect with Google
+          <button className="flex items-center gap-[7px] bg-[#6C63FF] py-[6px] px-[16px] rounded-sm  ">
+            <img src={IconGoogle} alt="IconGoogle" className="w-[15px]" />Connect with Google
           </button>
-          <button className=" bg-[#0875CC] py-[5px] px-[15px] rounded-sm  ">
+          <button className=" bg-[#0875CC] py-[6px] px-[15px] rounded-sm  ">
             Connect Wallet
           </button>
         </div>
