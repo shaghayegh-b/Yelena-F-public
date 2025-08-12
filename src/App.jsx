@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage/HomePage"
 import AuthCallback from "./components/Login/AuthCallback";
 import Dashboard from "./components/Login/Dashboard";
+import TokenPage from "./pages/TokenPage/TokenPage";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/token-page" element={<TokenPage />} />
       </Routes>
     </Router>
   );
