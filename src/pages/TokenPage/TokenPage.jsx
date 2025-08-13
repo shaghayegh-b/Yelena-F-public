@@ -8,7 +8,7 @@ function TokenPage() {
       <Navbar />
       {/* main content */}
       <div className="flex flex-1 ">
-        {/* sidebar */}
+        {/* Sidebar */}
         <Sidebar />
         {/* TokenPage */}
         <main className="flex-1  h-[44rem] overflow-y-auto p-[58px]  flex items-center justify-center">
