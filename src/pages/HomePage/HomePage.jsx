@@ -1,58 +1,17 @@
-import iconCreatetoken from "../../assets/img/iconCreatetoken.png";
-import iconPorofile from "../../assets/img/iconPorofile.png";
-import BugReport from "../../assets/img/BugReport.png";
-import Leaderboard from "../../assets/img/Leaderboard.png";
-import { MdKeyboardArrowDown } from "react-icons/md";
+import Navbar from "../../components/Navbar/Navbar";
+import Sidebar from "../../components/Sidebar/Sidebar";
+
 function HomePage() {
   return (
     <div className=" h-screen w-screen flex flex-col text-white">
       {/* header */}
-      <header className="w-full border-b-[.5px] border-b-[#51555c] py-[15px] px-[20px] bg-[#0B0F2A] flex justify-between items-center">
-        <h2 className="font-bold">Logo</h2>
-        <div className="flex items-center gap-[10px]">
-          <button className="flex items-center   text-[#1cd6ce] py-[5px] px-[15px] rounded-xl  ">
-            Switch Network
-          </button>
-          <button className="flex items-center  text-[#1cd6ce] border-[1px] border-[#2b5553] py-[4px] px-[14px] rounded-sm  ">
-            Connect with Google
-          </button>
-          <button className=" bg-[#0875CC] py-[5px] px-[15px] rounded-sm  ">
-            Connect Wallet
-          </button>
-        </div>
-      </header>
-
+      <Navbar />
       {/* main content */}
       <div className="flex flex-1 ">
         {/* sidebar */}
-        <aside className="px-[20px]  overflow-hidden w-1/6 bg-[#0B0F2A] py-6 flex flex-col justify-start">
-          <ul className="flex flex-col gap-[28px]">
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={iconCreatetoken} alt="" className="w-[25px]" /> Create
-                Token
-              </a>
-            </li>
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={iconPorofile} alt="" className="w-[25px]" /> Profile
-              </a>
-            </li>
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={BugReport} alt="" className="w-[25px]" /> Bug Report
-              </a>
-            </li>
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={Leaderboard} alt="" className="w-[25px]" />{" "}
-                Leaderboard
-              </a>
-            </li>
-          </ul>
-        </aside>
-        {/* main content */}
-        <main className="flex-1 overflow-y-auto p-[30px]  flex items-center justify-center">
+        <Sidebar />
+        {/* HomePage */}
+        <main className="flex-1 h-[44rem] overflow-y-auto p-[30px]  flex items-center justify-center">
           <div className=" flex items-center justify-center w-full">
             <div className="w-[37%] flex flex-col items-baseline justify-center">
               <h1 className="text-[275%] text-[#1cd6ce] mb-[13px]">
