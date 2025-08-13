@@ -1,46 +1,17 @@
-import iconCreatetoken from "../../assets/img/iconCreatetoken.png";
-import iconPorofile from "../../assets/img/iconPorofile.png";
-import BugReport from "../../assets/img/BugReport.png";
-import Leaderboard from "../../assets/img/Leaderboard.png";
-import { MdKeyboardArrowDown } from "react-icons/md";
-import Navbar from "../../components/Navbar/Navbar"
+import Navbar from "../../components/Navbar/Navbar";
+import Sidebar from "../../components/Sidebar/Sidebar";
+
 function TokenPage() {
   return (
     <div className=" h-screen w-screen flex flex-col text-white">
-      {/* header */}
+      {/* Navbar */}
       <Navbar />
-
       {/* main content */}
       <div className="flex flex-1 ">
         {/* sidebar */}
-        <aside className="px-[20px]  overflow-hidden w-1/6 bg-[#0B0F2A] py-6 flex flex-col justify-start">
-          <ul className="flex flex-col gap-[28px]">
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={iconCreatetoken} alt="" className="w-[25px]" /> Create
-                Token
-              </a>
-            </li>
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={iconPorofile} alt="" className="w-[25px]" /> Profile
-              </a>
-            </li>
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={BugReport} alt="" className="w-[25px]" /> Bug Report
-              </a>
-            </li>
-            <li>
-              <a href="#" className="flex items-center gap-[9px]">
-                <img src={Leaderboard} alt="" className="w-[25px]" />{" "}
-                Leaderboard
-              </a>
-            </li>
-          </ul>
-        </aside>
-        {/* main content */}
-        <main className="flex-1 overflow-y-auto p-[58px]  flex items-center justify-center">
+        <Sidebar />
+        {/* TokenPage */}
+        <main className="flex-1  h-[44rem] overflow-y-auto p-[58px]  flex items-center justify-center">
           <div className="Token flex items-start justify-between gap-[45px] w-full">
             <div className="w-2/5">
               <h2 className="text-[175%] font-bold text-[#1cd6ce]">
