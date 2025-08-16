@@ -3,7 +3,9 @@ import HomePage from "./pages/HomePage/HomePage";
 import AuthCallback from "./components/Login/AuthCallback";
 import Dashboard from "./components/Login/Dashboard";
 import TokenPage from "./pages/TokenPage/TokenPage";
+
 import Tutorial from "./pages/Tutorial/Tutorial";
+import BugReport from "./pages/BugReport/BugReport";
 
 function App() {
   return (
@@ -13,8 +15,12 @@ function App() {
         <Route path="/auth/callback" element={<AuthCallback />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/token-page" element={<TokenPage />} />
+
         <Route path="/tutorial" element={<Tutorial />} />
         <Route path="/tutorial/:subMenu" element={<Tutorial />} />
+
+        <Route path="/bugreport" element={<BugReport />} />
+
       </Routes>
     </Router>
   );
