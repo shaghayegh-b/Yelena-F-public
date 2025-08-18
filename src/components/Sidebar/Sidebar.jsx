@@ -16,6 +16,8 @@ import Airdrop from "../../assets/IconSidebar/Airdrop.png";
 import Points from "../../assets/IconSidebar/Points.png";
 import BugReportchild from "../../assets/IconSidebar/BugReportchild.png";
 
+import { Link, NavLink } from "react-router-dom";
+import "./Sidebar.css"
 function Sidebar() {
   const [tutorial, setTutorial] = useState(false);
   return (
@@ -40,20 +42,18 @@ function Sidebar() {
           </li>
           {/* Tutorial with toggle */}
           <li
-            className={` pr-[25px] pl-[20px] py-[12px] w-[fit-content] flex items-center gap-[9px] cursor-pointer rounded-xl ${
-              tutorial ? " bg-[#0875CC]" : ""
-            } `}
+            className={` pr-[25px] pl-[20px] py-[12px] w-[fit-content] flex items-center gap-[9px] cursor-pointer rounded-xl `}
             onClick={() => setTutorial(!tutorial)}
           >
             <img src={Tutorial} alt="Tutorial" className="w-[25px]" />
             Tutorial
           </li>
           {/* Tutorial Submenu */}
-          <ul className={`flex flex-col gap-[15px] pl-[8px] overflow-hidden  transition-[max-height] duration-1000 ease-in-out
+          <ul className={`TutorialSubmenu flex flex-col gap-[15px] pl-[8px] overflow-hidden  transition-[max-height] duration-1000 ease-in-out
           ${tutorial ? "max-h-[30rem]" : "max-h-0 gap-0 py-0 my-[-14px]"}`}>
             {[
               { icon: AddMetamask, text: "Add Metamask" },
-              { icon: CreateWallet, text: "Create Wallet", active: true },
+              { icon: CreateWallet, text: "Create Wallet"},
               { icon: AddSonic, text: "Add Sonic" },
               { icon: ChangeChain, text: "Change Chain" },
               { icon: ConnectWallet, text: "Connect Wallet" },
@@ -61,15 +61,13 @@ function Sidebar() {
               { icon: Airdrop, text: "Airdrop" },
               { icon: Points, text: "Points" },
               { icon: BugReportchild, text: "Bug Report" }
-            ].map(({ icon, text, active }, idx) => (
+            ].map(({ icon, text }, idx) => (
               <li
                 key={idx}
-                className={`text-[90%] flex items-center gap-[9px] pr-[15px] pl-[13px] py-[8px] rounded-xl hover:bg-[#272e59] w-[fit-content] ${
-                  active ? "bg-[#0875CC] opacity-70" : ""
-                }`}
-              >
+                className={`text-[90%] `}
+              ><NavLink to={`/tutorial/${text}`} className="flex items-center gap-[9px]  pr-[15px] pl-[13px] py-[8px] rounded-xl hover:bg-[#272e59] w-[fit-content]">
                 <img src={icon} alt={text} className="w-[20px]" />
-                {text}
+                {text}</NavLink>
               </li>
             ))}
           </ul>
