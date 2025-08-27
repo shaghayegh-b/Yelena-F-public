@@ -5,7 +5,6 @@ import Navbar from "../../components/Navbar/Navbar";
 import Sidebar from "../../components/Sidebar/Sidebar";
 
 // Add Metamask
-import { SlArrowDown } from "react-icons/sl";
 import browser1 from "../../assets/img tutorial/browser1.png";
 import chrome2 from "../../assets/img tutorial/chrome2.png";
 import chrome3 from "../../assets/img tutorial/chrome3.png";
@@ -37,16 +36,33 @@ function Tutorial() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [subMenu]);
 
+  // s BugReport
+  const [formData, setFormData] = useState({
+    title: "",
+    category: "",
+    description: "",
+  });
+  const categories = ["1", "2", "3", "4", "5"];
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("اطلاعات فرم:", formData);
+  };
+  // e BugReport
+
   return (
     <div className=" h-screen w-screen flex flex-col text-white">
       {/* Navbar */}
       <Navbar />
       {/* main content */}
-      <div className="flex flex-1 ">
+      <div className="flex flex-1 h-[calc(100vh-64px)] ">
         {/* Sidebar */}
         <Sidebar />
         {/* Tutorial */}
-        <main className="Tutorial flex-1 h-[44rem] overflow-y-auto p-[30px]">
+        <main className="Tutorial flex-1 overflow-y-auto p-[30px]">
           {subMenu == "Add Metamask" && (
             <div className="  flex items-center justify-center">
               <div className="w-[55%] h-full mr-[80px] ">
@@ -55,6 +71,10 @@ function Tutorial() {
                 </h1>
                 <div className="bg-[#162447] w-full rounded-sm p-[10px] flex gap-[9px] my-[20px] ">
                   <button
+                    onClick={() => {
+                      setChrome(true);
+                      setFirefox(false);
+                    }}
                     className={`flex-1 py-[9px] px-[10px] rounded-sm ${
                       chrome ? "bg-[#0B0F2A] text-[#1cd6ce]" : ""
                     }`}
@@ -62,6 +82,10 @@ function Tutorial() {
                     Chorome
                   </button>
                   <button
+                    onClick={() => {
+                      setChrome(false);
+                      setFirefox(true);
+                    }}
                     className={`flex-1 py-[9px] px-[10px] rounded-sm ${
                       Firefox ? "bg-[#0B0F2A] text-[#1cd6ce]" : ""
                     }`}
@@ -72,100 +96,100 @@ function Tutorial() {
 
                 <div className="w-full p-[25px] rounded-sm border-[#313143] bg-[#0b0f2a80] flex flex-col gap-[10px] ">
                   {/* Chrome */}
-                  <div className="mb-[4px]">
-                    <div
-                      onClick={() => setChrome(!chrome)}
-                      className="flex justify-between items-center p-[4px]"
-                    >
-                      <span className="text-[120%]">Chrome</span>{" "}
-                      <span
-                        className={`${
-                          chrome ? "rotate-[180deg] " : ""
-                        } duration-400 ease-in-out`}
-                      >
-                        <SlArrowDown />
-                      </span>
-                    </div>
-                    <div
-                      className={` flex-col gap-[10px] p-[4px] py-[30px]
+                  {chrome && (
+                    <div className="mb-[4px]">
+                      <h3 className="text-[120%] p-[4px]">Chrome</h3>
+                      <div
+                        className={` flex-col gap-[10px] p-[4px] py-[30px]
                     ${chrome ? "flex" : "hidden"}`}
-                    >
-                      <p>
-                        Visit
-                        <a href="https://metamask.io/">https://metamask.io/</a>
-                      </p>
-                      <p className="">Hit "Download" in the menu bar.</p>
-                      <img src={browser1} alt="" />
-                      <p className="">
-                        Click “Install MetaMask for Chrome”.You will be directed
-                        to the Chrome Web Store.
-                      </p>
-                      <p className="">Click “Add to Chrome”.</p>
-                      <img src={chrome2} alt="" />
-                      <p>On the pop up, click “Add extension”.</p>
-                      <img src={chrome3} alt="" />
-                      <p>
-                        After adding MetaMask Extension, MetaMask will
-                        automatically open. You can also make sure it's easily
-                        accessible in your toolbar by clicking the jigsaw icon
-                        in the top-right of the screen, and hitting the pin
-                        icon.
-                      </p>
-                      <img src={chrome4} alt="" />
+                      >
+                        <p>
+                          Visit
+                          <a href="https://metamask.io/">
+                            https://metamask.io/
+                          </a>
+                        </p>
+                        <p className="">Hit "Download" in the menu bar.</p>
+                        <div className="h-[300px] m-auto">
+                          <img src={browser1} alt="" className="h-full" />
+                        </div>
+                        <p className="">
+                          Click “Install MetaMask for Chrome”.You will be
+                          directed to the Chrome Web Store.
+                        </p>
+                        <p className="">Click “Add to Chrome”.</p>
+                        <div className="h-[300px] m-auto">
+                          <img src={chrome2} alt="" className="h-full" />
+                        </div>
+                        <p>On the pop up, click “Add extension”.</p>
+                        <div className="h-[300px] m-auto">
+                          <img src={chrome3} alt="" className="h-full" />
+                        </div>
+                        <p>
+                          After adding MetaMask Extension, MetaMask will
+                          automatically open. You can also make sure it's easily
+                          accessible in your toolbar by clicking the jigsaw icon
+                          in the top-right of the screen, and hitting the pin
+                          icon.
+                        </p>
+                        <div className="h-[300px] m-auto">
+                          <img src={chrome4} alt="" className="h-full" />
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Firefox */}
-                  <div className="mb-[4px]">
-                    <div
-                      onClick={() => setFirefox(!Firefox)}
-                      className="flex justify-between items-center p-[4px]"
-                    >
-                      <span className="text-[120%]">Firefox</span>
-                      <span
-                        className={`${
-                          Firefox ? "rotate-[180deg] " : ""
-                        } duration-400 ease-in-out`}
-                      >
-                        <SlArrowDown />
-                      </span>
-                    </div>
-                    <div
-                      className={` flex-col gap-[10px] p-[4px]  py-[30px]
+                  {Firefox && (
+                    <div className="mb-[4px]">
+                      <h3 className="text-[120%] p-[4px]">Firefox</h3>
+                      <div
+                        className={` flex-col gap-[10px] p-[4px]  py-[30px]
                     ${Firefox ? "flex" : "hidden"}`}
-                    >
-                      <p>
-                        Visit
-                        <a href="https://metamask.io/">https://metamask.io/</a>
-                      </p>
-                      <p className="">Hit "Download" in the menu bar.</p>
-                      <img src={browser1} alt="" />
-                      <p className="">
-                        Click “Install MetaMask for Chrome”.You will be directed
-                        to the Chrome Web Store.
-                      </p>
-                      <p className="">Click “Add to Chrome”.</p>
-                      <img src={chrome2} alt="" />
-                      <p>On the pop up, click “Add extension”.</p>
-                      <img src={chrome3} alt="" />
-                      <p>
-                        After adding MetaMask Extension, MetaMask will
-                        automatically open. You can also make sure it's easily
-                        accessible in your toolbar by clicking the jigsaw icon
-                        in the top-right of the screen, and hitting the pin
-                        icon.
-                      </p>
-                      <img src={chrome4} alt="" />
+                      >
+                        <p>
+                          Visit
+                          <a href="https://metamask.io/">
+                            https://metamask.io/
+                          </a>
+                        </p>
+                        <p className="">Hit "Download" in the menu bar.</p>
+                        <div className="h-[300px] m-auto">
+                          <img src={browser1} alt="" className="h-full" />
+                        </div>
+                        <p className="">
+                          Click “Install MetaMask for Chrome”.You will be
+                          directed to the Chrome Web Store.
+                        </p>
+                        <p className="">Click “Add to Chrome”.</p>
+                        <div className="h-[300px] m-auto">
+                          <img src={chrome2} alt="" className="h-full" />
+                        </div>
+                        <p>On the pop up, click “Add extension”.</p>
+                        <div className="h-[300px] m-auto">
+                          <img src={chrome3} alt="" className="h-full" />
+                        </div>{" "}
+                        <p>
+                          After adding MetaMask Extension, MetaMask will
+                          automatically open. You can also make sure it's easily
+                          accessible in your toolbar by clicking the jigsaw icon
+                          in the top-right of the screen, and hitting the pin
+                          icon.
+                        </p>
+                        <div className="h-[300px] m-auto">
+                          <img src={chrome4} alt="" className="h-full" />
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
           )}
           {subMenu == "Create Wallet" && (
-            <div className="px-[30px]">
+            <div className="px-[30px] flex justify-center items-center">
               {/* step1 */}
-              <div className="w-[75%] h-full mr-[80px] flex flex-col gap-[10px] ">
+              <div className="w-[90%] h-full  flex flex-col gap-[10px] ">
                 <h2 className="text-[145%] text-[#1cd6ce]">
                   Step 1: Get Start
                 </h2>
@@ -173,7 +197,9 @@ function Tutorial() {
                   Click “Create a new wallet” → Scroll down to read all Metamask
                   Terms & Condition then click “I agree“
                 </p>
-                <img src={step1} alt="" />
+                 <div className="w-[750px] h-[450px]">
+                  <img src={step1} alt="" className="h-full" />
+                </div>
                 {/* step2 */}
                 <h2 className="text-[145%] text-[#1cd6ce] mt-[38px]">
                   Step 2: Create A Password
@@ -187,7 +213,9 @@ function Tutorial() {
                   Don’t forget to tick the checkbox before clicking the “Create
                   a new wallet” button
                 </p>
-                <img src={step2} alt="" />
+                 <div className="w-[750px] h-[450px]">
+                  <img src={step2} alt="" className="h-full" />
+                </div>
                 {/* step3 */}
                 <h2 className="text-[145%] text-[#1cd6ce] mt-[38px]">
                   Step 3: Save Your Recovery Phrase{" "}
@@ -203,13 +231,17 @@ function Tutorial() {
                   Click “Secure my wallet” → Click “Reveal Secret Recovery
                   Phrase”
                 </p>
-                <img src={step31} alt="" />
+                 <div className="w-[750px] h-[450px]">
+                  <img src={step31} alt="" className="h-full" />
+                </div>
                 <p>
                   Write down your Secret Recovery Phrase → Tap “Next” → Fill in
                   all the required fields to enable the Confirm button then tap
                   it.
                 </p>
-                <img src={step32} alt="" />
+                 <div className="w-[750px] h-[450px]">
+                  <img src={step32} alt="" className="h-full" />
+                </div>
 
                 {/* step4 */}
                 <h2 className="text-[145%] text-[#1cd6ce] mt-[38px]">
@@ -219,7 +251,9 @@ function Tutorial() {
                   Congratulations on successfully creating your wallet! Click
                   “Got it” then “Next” and you will be able to view your wallet.{" "}
                 </p>
-                <img src={step4} alt="" />
+                <div className="h-[300px]">
+                  <img src={step4} alt="" className="h-full" />
+                </div>
                 <p>
                   Before you can start acquiring GOGA NFTs, you need to connect
                   your wallet to the GOGA Marketplace. Please follow the
@@ -231,7 +265,7 @@ function Tutorial() {
           )}
           {subMenu == "Add Sonic" && (
             <div className="px-[30px]">
-              <div className="w-[95%] h-full flex flex-col gap-[25px] ">
+              <div className=" h-full flex flex-col gap-[25px] ">
                 <h2 className="text-[175%] font-bold text-[#1cd6ce]">
                   How to Add Sonic to MetaMask
                 </h2>
@@ -404,14 +438,14 @@ function Tutorial() {
           )}
           {subMenu == "Change Chain" && (
             <div className="px-[30px]">
-              <div className="w-[85%] h-full flex flex-col justify-center items-center gap-[25px] ">
+              <div className="w-[100%] h-full flex flex-col justify-center items-center gap-[25px] ">
                 <h2 className="text-[175%]  font-bold text-[#1cd6ce]">
                   Follow the images below to switch to the Sonic network
                 </h2>
                 <div className="flex items-center gap-[20px]">
-                  <img src={ChangeChain1} alt="" className="w-1/3" />
-                  <img src={ChangeChain2} alt="" className="w-1/3" />
-                  <img src={ChangeChain3} alt="" className="w-1/3" />
+                  <img src={ChangeChain1} alt="" className="w-1/3  h-[300px] m-auto" />
+                  <img src={ChangeChain2} alt="" className="w-1/3  h-[300px] m-auto" />
+                  <img src={ChangeChain3} alt="" className="w-1/3  h-[300px] m-auto" />
                 </div>
               </div>
             </div>
@@ -420,7 +454,71 @@ function Tutorial() {
           {subMenu == "Create Token" && <p>Create Token</p>}
           {subMenu == "Airdrop" && <p>Airdrop</p>}
           {subMenu == "Points" && <p>Points</p>}
-          {subMenu == "Bug Report" && <p>Bug Report</p>}
+          {subMenu == "Bug Report" && (
+            <div className="px-[30px] flex items-center justify-center">
+              <div className="w-[55%] h-full flex flex-col items-center  gap-[20px] ">
+                <h2 className="text-[185%] font-bold text-[#1cd6ce] mb-[8px]">
+                  Bug Report
+                </h2>
+                <form
+                  onSubmit={handleSubmit}
+                  action="#"
+                  className="w-full rounded-xl p-[35px] flex flex-col items-start"
+                >
+                  <label htmlFor="title" className="mb-[4px] text-[120%]">
+                    Title
+                  </label>
+                  <input
+                    id="title"
+                    type="text"
+                    name="title"
+                    value={formData.title}
+                    onChange={handleChange}
+                    className="w-full p-[8px] rounded-sm border-[1px] border-[#313143] bg-[#0b0f2a80] mb-[23px] h-[40px]"
+                  />
+                  <label htmlFor="category" className="mb-[4px] text-[120%]">
+                    Category
+                  </label>
+                  <select
+                    id="category"
+                    name="category"
+                    value={formData.category}
+                    onChange={handleChange}
+                    className="w-full p-[8px] rounded-sm border-[1px] border-[#313143] bg-[#0b0f2a80] mb-[23px] h-[40px]"
+                  >
+                    <option
+                      value=""
+                      disabled
+                      hidden
+                      className="mb-[4px] text-[120%]"
+                    ></option>
+                    {categories.map((cat, index) => (
+                      <option key={index} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                  <label htmlFor="description" className="mb-[4px] text-[120%]">
+                    Description
+                  </label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    value={formData.description}
+                    onChange={handleChange}
+                    className="w-full p-[8px] rounded-sm border-[1px] border-[#313143] bg-[#0b0f2a80] mb-[23px] h-[140px]"
+                  />
+
+                  <button
+                    type="submit"
+                    className="rounded-sm w-full m-[20px] self-center bg-[#0875cc] p-[10px] "
+                  >
+                    Submit
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
           {!subMenu && <p>select a tutorial from the sidebare</p>}
         </main>
       </div>

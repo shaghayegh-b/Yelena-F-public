@@ -1,10 +1,9 @@
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import iconCreatetoken from "../../assets/IconSidebar/iconCreatetoken.png";
 import iconPorofile from "../../assets/IconSidebar/iconPorofile.png";
 import Tutorial from "../../assets/IconSidebar/Tutorial.png";
 import BugReport from "../../assets/IconSidebar/BugReport.png";
 import Leaderboard from "../../assets/IconSidebar/Leaderboard.png";
-import { MdKeyboardArrowDown } from "react-icons/md";
 
 import AddMetamask from "../../assets/IconSidebar/AddMetamask.png";
 import CreateWallet from "../../assets/IconSidebar/CreateWallet.png";
@@ -16,74 +15,119 @@ import Airdrop from "../../assets/IconSidebar/Airdrop.png";
 import Points from "../../assets/IconSidebar/Points.png";
 import BugReportchild from "../../assets/IconSidebar/BugReportchild.png";
 
-import { Link, NavLink } from "react-router-dom";
-import "./Sidebar.css"
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import "./Sidebar.css";
 function Sidebar() {
   const [tutorial, setTutorial] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (location.pathname.startsWith("/tutorial")) {
+      setTutorial(true); 
+    }
+  }, [location]);
+
+
+ const handleTutorialClick = () => {
+  if (tutorial) {
+    setTutorial(false);
+  } else {
+    if (!location.pathname.startsWith("/tutorial/")) {
+      navigate("/tutorial/Add%20Metamask");
+      setTimeout(() => setTutorial(true), 20);
+    }
+    else {
+      setTutorial(true);
+    }
+  }
+};
+
+
+
+
   return (
     <>
-      <aside className="Sidebar px-[20px]  overflow-hidden  w-1/6 bg-[#0B0F2A] py-6 flex flex-col justify-start">
-        <ul className="flex flex-col gap-[20px] overflow-y-auto max-h-[auto]">
-          <li className=" pr-[25px] pl-[20px] py-[12px] w-[fit-content]">
-            <a href="#" className="flex items-center gap-[9px]">
+      <aside className="Sidebar bg-[#0B0F2A] flex flex-col justify-start h-[calc(100vh-64px)] overflow-y-auto">
+        <ul className="flex flex-col gap-[20px]  px-[26px] py-[5px] overflow-y-auto max-h-[auto]">
+          <li>
+            <NavLink
+              to="/token-page"
+              className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+            >
               <img
                 src={iconCreatetoken}
                 alt="Create Token"
                 className="w-[25px]"
-              />{" "}
+              />
               Create Token
-            </a>
+            </NavLink>
           </li>
-          <li className=" pr-[25px] pl-[20px] py-[12px] w-[fit-content]">
-            <a href="#" className="flex items-center gap-[9px]">
+          <li>
+            <NavLink
+              to="/profile"
+              className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+            >
               <img src={iconPorofile} alt=" Profile" className="w-[25px]" />{" "}
               Profile
-            </a>
+            </NavLink>
           </li>
           {/* Tutorial with toggle */}
-          <li
-            className={` pr-[25px] pl-[20px] py-[12px] w-[fit-content] flex items-center gap-[9px] cursor-pointer rounded-xl `}
-            onClick={() => setTutorial(!tutorial)}
-          >
-            <img src={Tutorial} alt="Tutorial" className="w-[25px]" />
-            Tutorial
+          <li onClick={handleTutorialClick}>
+            <div
+              className={`
+                ${tutorial ? "bg-[#0875cc]" : ""}
+                flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer`}
+            >
+              <img src={Tutorial} alt="Tutorial" className="w-[25px]" />
+              Tutorial
+            </div>
           </li>
           {/* Tutorial Submenu */}
-          <ul className={`TutorialSubmenu flex flex-col gap-[15px] pl-[8px] overflow-hidden  transition-[max-height] duration-1000 ease-in-out
-          ${tutorial ? "max-h-[30rem]" : "max-h-0 gap-0 py-0 my-[-14px]"}`}>
+          <div className={`${tutorial ? "" : "hidden"}`}>
+          <ul
+            className={`TutorialSubmenu flex flex-col gap-[15px] pl-[8px] overflow-hidden  transition-[max-height] duration-1000 ease-in-out
+          ${tutorial ? "max-h-[30rem]" : "max-h-0 gap-0 py-0 my-[-14px]"}`}
+          >
             {[
               { icon: AddMetamask, text: "Add Metamask" },
-              { icon: CreateWallet, text: "Create Wallet"},
+              { icon: CreateWallet, text: "Create Wallet" },
               { icon: AddSonic, text: "Add Sonic" },
               { icon: ChangeChain, text: "Change Chain" },
               { icon: ConnectWallet, text: "Connect Wallet" },
               { icon: CreateToken, text: "Create Token" },
               { icon: Airdrop, text: "Airdrop" },
               { icon: Points, text: "Points" },
-              { icon: BugReportchild, text: "Bug Report" }
+              { icon: BugReportchild, text: "Bug Report" },
             ].map(({ icon, text }, idx) => (
-              <li
-                key={idx}
-                className={`text-[90%] `}
-              ><NavLink to={`/tutorial/${text}`} className="flex items-center gap-[9px]  pr-[15px] pl-[13px] py-[8px] rounded-xl hover:bg-[#272e59] w-[fit-content]">
-                <img src={icon} alt={text} className="w-[20px]" />
-                {text}</NavLink>
+              <li key={idx} className={`text-[90%] `}>
+                <NavLink
+                  to={`/tutorial/${text}`}
+                  className="flex items-center gap-[9px]  pr-[15px] pl-[13px] py-[8px] rounded-xl hover:bg-[#272e59] w-[fit-content]"
+                >
+                  <img src={icon} alt={text} className="w-[20px]" />
+                  {text}
+                </NavLink>
               </li>
             ))}
           </ul>
-
-
-
-          <li className=" pr-[25px] pl-[20px] py-[12px] w-[fit-content]">
-            <a href="#" className="flex items-center gap-[9px]">
-              <img src={BugReport} alt="Bug Report" className="w-[25px]" /> Bug Report
-            </a>
+</div>
+          <li>
+            <NavLink
+              to="/bugreport"
+              className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+            >
+              <img src={BugReport} alt="Bug Report" className="w-[25px]" />
+              Bug Report
+            </NavLink>
           </li>
-          <li className=" pr-[25px] pl-[20px] py-[12px] w-[fit-content]">
-            <a href="#" className="flex items-center gap-[9px]">
+          <li>
+            <NavLink
+              to="/leaderboard"
+              className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+            >
               <img src={Leaderboard} alt="Leaderboard" className="w-[25px]" />
               Leaderboard
-            </a>
+            </NavLink>
           </li>
         </ul>
       </aside>
