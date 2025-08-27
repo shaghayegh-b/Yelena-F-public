@@ -28,3 +28,22 @@ button {
 .box-shadow {
   box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.3215686275);
 }
+/* اسکرولبار سفارشی برای main */
+main::-webkit-scrollbar {
+  width: 20px; /* عرض اسکرولبار */
+}
+
+main::-webkit-scrollbar-track {
+  background: #00063196; /* رنگ پس‌زمینه مسیر اسکرول */
+  border-radius: 8px;
+}
+
+main::-webkit-scrollbar-thumb {
+  background-color:#0263b253; /* رنگ دکمه اسکرول */
+  border-radius: 8px;
+  border: 6px solid #0B0F2A; /* فاصله داخلی */
+}
+
+main::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(2, 111, 200, 0.399);  /* نگام هاور */
+}
