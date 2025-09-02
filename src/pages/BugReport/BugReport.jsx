@@ -1,35 +1,95 @@
 import { useState } from "react";
 import Navbar from "../../components/Navbar/Navbar";
 import Sidebar from "../../components/Sidebar/Sidebar";
-
+import { useLogin } from "../../context/LoginProvider/LoginProvider";
+import axios from "axios";
 function BugReport() {
+  const { token } = useLogin();
+
   const [formData, setFormData] = useState({
     title: "",
     category: "",
     description: "",
   });
 
-  const categories = ["1", "2", "3", "4", "5"];
+  const categories = [
+    "Public",
+    "CreateToken",
+    "ManageToken",
+    "Tutorial",
+    "Profile",
+    "Leaderboard",
+    "Bug Report",
+  ];
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     console.log("اطلاعات فرم:", formData);
+    console.log("توکن کاربر:", token); // لاگ کردن توکن برای تست
+
+    if (!token) {
+      alert("توکن پیدا نشد، لطفا وارد شوید.");
+      return;
+    }
+
+   if (!formData.title.trim()) {
+    alert("برای ارسال باید همه فیلدهارو پر کنی: فیلد Title خالیه، پرش کن");
+    return;
+  }
+  if (!formData.category.trim()) {
+    alert("برای ارسال باید همه فیلدهارو پر کنی: فیلد Category خالیه، پرش کن");
+    return;
+  }
+  if (!formData.description.trim()) {
+    alert("برای ارسال باید همه فیلدهارو پر کنی: فیلد Description خالیه، پرش کن");
+    return;
+  }
+
+    try {
+      const response = await axios.post(
+        "https://freebridge.ir/api/BugReport/AddBugReport",
+        {
+          title: formData.title,
+          description: formData.description,
+          categoryName: formData.category,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      console.log("پاسخ API:", response.data);
+      alert("باگ ریپورت با موفقیت ارسال شد!");
+      setFormData({ title: "", category: "", description: "" }); 
+    } catch (error) {
+      console.error("خطا در ارسال باگ:", error.response || error.message);
+      alert("خطا در ارسال باگ، دوباره تلاش کنید.");
+    }
   };
+
+  console.log("اطلاعات فرم:", formData);
+  console.log("توکن کاربر:", token); // لاگ کردن توکن برای تست
+
   return (
     <div className=" h-screen w-screen flex flex-col text-white">
       {/* Navbar */}
       <Navbar />
 
-      <div className="flex flex-1 ">
+      <div className="flex flex-1  h-[calc(100vh-64px)] ">
         {/* <Sidebar /> */}
         <Sidebar />
         {/* main content */}
-        <main className="flex-1  h-[44rem] overflow-y-auto p-[30px] flex flex-col items-center justify-center ">
+        <main className="flex-1 overflow-y-auto p-[37px] flex flex-col items-center justify-center ">
           <div className="w-[40%] mr-[80px] flex flex-col items-center justify-center">
-            <h2 className="text-[185%] font-bold text-[#1cd6ce] mb-[13px]">
+            <h2 className="text-[185%] font-bold text-[#1cd6ce] mb-[10px] mt-[20px]">
               Bug Report
             </h2>
             <form

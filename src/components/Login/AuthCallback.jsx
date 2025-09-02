@@ -1,15 +1,14 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useLogin } from "../../context/LoginProvider/LoginProvider";
 
 export default function AuthCallback() {
-  const { token, setToken, exitLogin } = useLogin();
-
+  const { setToken } = useLogin();
   const location = useLocation();
   const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(false);
-
   const called = useRef(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (called.current) return;
@@ -47,7 +46,7 @@ export default function AuthCallback() {
       .then((data) => {
         console.log("✅ لاگین موفق", data);
         setToken(data.token);
-        setSuccess(true);
+        navigate("/");
       })
       .catch((err) => {
         console.error(err);
@@ -58,67 +57,15 @@ export default function AuthCallback() {
   if (error) return <div style={{ color: "red" }}>❌ {error}</div>;
 
   return (
-    <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
-      {!token && "🔐 در حال ورود از طریق گوگل..."}
-      {success && (
-        <div
-          style={{ color: "green", marginBottom: "10px", fontWeight: "bold" }}
-        >
-          ✅ ورود با موفقیت انجام شد.
-        </div>
-      )}
-      {token && (
-        <>
-          <h2>توکن دریافت شده:</h2>
-          <pre
-            style={{
-              background: "#f5f5f5",
-              padding: "10px",
-              borderRadius: "8px",
-            }}
-          >
-            {token}
-          </pre>
-          <button
-            onClick={() => {
-              fetch("https://freebridge.ir/api/AuthGoogle/Logout", {
-                method: "GET",
-                headers: {
-                  Authorization: `Bearer ${token}`, // توکن JWT که داری
-                },
-                credentials: "include", // اگر کوکی استفاده میشه
-              })
-                .then((res) => {
-                  if (!res.ok) throw new Error("خروج با خطا مواجه شد");
-                  exitLogin();
-                  window.location.href = "/"; // بعد از خروج، بازگشت به صفحه ورود
-                })
-                .catch((err) => {
-                  console.error("❌ جزئیات خطا:", err);
-                  alert("❌ خطا هنگام خروج:\n" + err.message);
-                });
-            }}
-            style={{
-              marginTop: "20px",
-              padding: "10px 20px",
-              backgroundColor: "#d9534f",
-              color: "#fff",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = "#e22822ff")
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.backgroundColor = "#d9534f")
-            }
-          >
-            خروج
-          </button>
-        </>
-      )}
+    <div className="flex justify-center items-center h-[100vh]">
+      <div className="flex justify-center items-center gap-[10px]">
+        <span>🔐 Signing in via Google</span>
+        <span className="flex space-x-1">
+          <span className="w-[5px] h-[5px] bg-[#0875CC] rounded-full animate-bounce"></span>
+          <span className="w-[5px] h-[5px] bg-[#0875CC] rounded-full animate-bounce [animation-delay:-.3s]"></span>
+          <span className="w-[5px] h-[5px] bg-[#0875CC] rounded-full animate-bounce [animation-delay:-.6s]"></span>
+        </span>
+      </div>
     </div>
   );
 }
