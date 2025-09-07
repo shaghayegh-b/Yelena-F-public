@@ -3,6 +3,7 @@ import iconCreatetoken from "../../assets/IconSidebar/iconCreatetoken.png";
 import iconPorofile from "../../assets/IconSidebar/iconPorofile.png";
 import Tutorial from "../../assets/IconSidebar/Tutorial.png";
 import BugReport from "../../assets/IconSidebar/BugReport.png";
+import { MdOutlineFeedback } from "react-icons/md";
 import Leaderboard from "../../assets/IconSidebar/Leaderboard.png";
 
 import AddMetamask from "../../assets/IconSidebar/AddMetamask.png";
@@ -23,27 +24,22 @@ function Sidebar() {
   const navigate = useNavigate();
   useEffect(() => {
     if (location.pathname.startsWith("/tutorial")) {
-      setTutorial(true); 
+      setTutorial(true);
     }
   }, [location]);
 
-
- const handleTutorialClick = () => {
-  if (tutorial) {
-    setTutorial(false);
-  } else {
-    if (!location.pathname.startsWith("/tutorial/")) {
-      navigate("/tutorial/Add%20Metamask");
-      setTimeout(() => setTutorial(true), 20);
+  const handleTutorialClick = () => {
+    if (tutorial) {
+      setTutorial(false);
+    } else {
+      if (!location.pathname.startsWith("/tutorial/")) {
+        navigate("/tutorial/Add%20Metamask");
+        setTimeout(() => setTutorial(true), 20);
+      } else {
+        setTutorial(true);
+      }
     }
-    else {
-      setTutorial(true);
-    }
-  }
-};
-
-
-
+  };
 
   return (
     <>
@@ -84,33 +80,33 @@ function Sidebar() {
           </li>
           {/* Tutorial Submenu */}
           <div className={`${tutorial ? "" : "hidden"}`}>
-          <ul
-            className={`TutorialSubmenu flex flex-col gap-[15px] pl-[8px] overflow-hidden  transition-[max-height] duration-1000 ease-in-out
+            <ul
+              className={`TutorialSubmenu flex flex-col gap-[15px] pl-[8px] overflow-hidden  transition-[max-height] duration-1000 ease-in-out
           ${tutorial ? "max-h-[30rem]" : "max-h-0 gap-0 py-0 my-[-14px]"}`}
-          >
-            {[
-              { icon: AddMetamask, text: "Add Metamask" },
-              { icon: CreateWallet, text: "Create Wallet" },
-              { icon: AddSonic, text: "Add Sonic" },
-              { icon: ChangeChain, text: "Change Chain" },
-              { icon: ConnectWallet, text: "Connect Wallet" },
-              { icon: CreateToken, text: "Create Token" },
-              { icon: Airdrop, text: "Airdrop" },
-              { icon: Points, text: "Points" },
-              { icon: BugReportchild, text: "Bug Report" },
-            ].map(({ icon, text }, idx) => (
-              <li key={idx} className={`text-[90%] `}>
-                <NavLink
-                  to={`/tutorial/${text}`}
-                  className="flex items-center gap-[9px]  pr-[15px] pl-[13px] py-[8px] rounded-xl hover:bg-[#272e59] w-[fit-content]"
-                >
-                  <img src={icon} alt={text} className="w-[20px]" />
-                  {text}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-</div>
+            >
+              {[
+                { icon: AddMetamask, text: "Add Metamask" },
+                { icon: CreateWallet, text: "Create Wallet" },
+                { icon: AddSonic, text: "Add Sonic" },
+                { icon: ChangeChain, text: "Change Chain" },
+                { icon: ConnectWallet, text: "Connect Wallet" },
+                { icon: CreateToken, text: "Create Token" },
+                { icon: Airdrop, text: "Airdrop" },
+                { icon: Points, text: "Points" },
+                { icon: BugReportchild, text: "Bug Report" },
+              ].map(({ icon, text }, idx) => (
+                <li key={idx} className={`text-[90%] `}>
+                  <NavLink
+                    to={`/tutorial/${text}`}
+                    className="flex items-center gap-[9px]  pr-[15px] pl-[13px] py-[8px] rounded-xl hover:bg-[#272e59] w-[fit-content]"
+                  >
+                    <img src={icon} alt={text} className="w-[20px]" />
+                    {text}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
           <li>
             <NavLink
               to="/bugreport"
@@ -118,6 +114,19 @@ function Sidebar() {
             >
               <img src={BugReport} alt="Bug Report" className="w-[25px]" />
               Bug Report
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/feedback"
+              className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+            >
+              <MdOutlineFeedback
+                size="25"
+                alt="Bug Report"
+                className="w-[25px]"
+              />
+              Feedback
             </NavLink>
           </li>
           <li>
