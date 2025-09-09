@@ -9,6 +9,8 @@ import BugReport from "./pages/BugReport/BugReport";
 import Feedback from "./pages/Feedback/Feedback";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import LeaderboardPage from "./pages/LeaderboardPage/LeaderboardPage";
+// Admin pages
+import AdminLogin from "./pages/Admin/AdminLogin/AdminLogin";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/leaderboard" element={<LeaderboardPage />} />
+        {/* Admin pages */}
+        <Route path="/admin/login" element={<AdminLogin />} />
       </Routes>
     </Router>
   );
