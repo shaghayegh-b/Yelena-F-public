@@ -1,11 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
+import "./AdminLogin.css";
+import { useAdminAuth } from "../../../context/AdminAuthProvider/AdminAuthProvider";
+import { useNavigate } from "react-router-dom";
 function AdminLogin() {
+  const { login, token } = useAdminAuth();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     password: "",
   });
-
+  useEffect(() => {
+    if (token) {
+      navigate("/admin/dashboard");
+    }
+  }, [token, navigate]);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -33,7 +42,7 @@ function AdminLogin() {
       const response = await axios.post(
         "https://freebridge.ir/api/AdminPanel/Login",
         {
-          name: formData.name,
+          userName: formData.name,
           password: formData.password,
         },
         {
@@ -43,15 +52,16 @@ function AdminLogin() {
         }
       );
 
-      console.log("پاسخ API:", response.data);
+      console.log("پاسخ API:", response.data.token);
+      login(response.data.token);
       alert("یوزر پسورد با موفقیت ارسال شد!");
-      setFormData({ name: "", password: "" });
+      window.location.href = "/admin/dashboard";
     } catch (error) {
-      console.error(
-        "خطا در ارسال یوزر پسورد:",
-        error.response || error.message
-      );
-      setLoading(false);
+      if (error.response) {
+        console.error("خطای API:", error.response.data);
+      } else {
+        console.error("خطای غیرمنتظره:", error.message);
+      }
       alert("خطا در ارسال یوزر پسورد, دوباره تلاش کنید.");
     } finally {
       setLoading(false);
@@ -61,8 +71,26 @@ function AdminLogin() {
   console.log("اطلاعات فرم:", formData);
 
   return (
-    <main className="flex-1 h-screen p-[37px] flex flex-col items-center justify-center ">
-      <div className="w-[50%] h-[100%] flex flex-col items-center justify-center">
+    <main
+      className={`flex-1 h-screen p-[37px] flex flex-col items-center justify-center relative `}
+    >
+      {loading && (
+        <div className=" absolute">
+          <div className="spinner">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      )}
+      <div
+        className={`w-[50%] h-[100%] flex flex-col items-center justify-center  ${
+          loading ? "opacity-[24%]" : ""
+        }`}
+      >
         <h2 className="text-[185%] font-bold text-[#1cd6ce] mb-[10px] mt-[20px]">
           Admin Panel Login
         </h2>
