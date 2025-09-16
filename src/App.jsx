@@ -9,6 +9,10 @@ import BugReport from "./pages/BugReport/BugReport";
 import Feedback from "./pages/Feedback/Feedback";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import LeaderboardPage from "./pages/LeaderboardPage/LeaderboardPage";
+// Admin pages
+import AdminLogin from "./pages/Admin/AdminLogin/AdminLogin";
+import { AdminAuthProvider } from "./context/AdminAuthProvider/AdminAuthProvider";
+import AdminDashboard from "./pages/Admin/AdminDashboard/AdminDashboard";
 
 function App() {
   return (
@@ -24,6 +28,24 @@ function App() {
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/leaderboard" element={<LeaderboardPage />} />
+        {/* Admin pages */}
+        <Route
+          path="/admin/login"
+          element={
+            <AdminAuthProvider>
+              <AdminLogin />
+            </AdminAuthProvider>
+          }
+        />
+
+        <Route
+          path="/admin/dashboard"
+          element={
+            <AdminAuthProvider>
+              <AdminDashboard />
+            </AdminAuthProvider>
+          }
+        />
       </Routes>
     </Router>
   );
