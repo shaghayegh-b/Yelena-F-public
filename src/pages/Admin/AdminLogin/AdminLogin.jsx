@@ -1,20 +1,16 @@
-import { useEffect, useState } from "react";
+import {useState } from "react";
 import axios from "axios";
 import "./AdminLogin.css";
 import { useAdminAuth } from "../../../context/AdminAuthProvider/AdminAuthProvider";
 import { useNavigate } from "react-router-dom";
 function AdminLogin() {
-  const { login, token } = useAdminAuth();
+  const { login } = useAdminAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     password: "",
   });
-  useEffect(() => {
-    if (token) {
-      navigate("/admin/dashboard");
-    }
-  }, [token, navigate]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -55,7 +51,7 @@ function AdminLogin() {
       console.log("پاسخ API:", response.data.token);
       login(response.data.token);
       alert("یوزر پسورد با موفقیت ارسال شد!");
-      window.location.href = "/admin/dashboard";
+      navigate("/admin/users");
     } catch (error) {
       if (error.response) {
         console.error("خطای API:", error.response.data);
