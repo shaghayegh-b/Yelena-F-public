@@ -13,6 +13,8 @@ import LeaderboardPage from "./pages/LeaderboardPage/LeaderboardPage";
 import AdminLogin from "./pages/Admin/AdminLogin/AdminLogin";
 import { AdminAuthProvider } from "./context/AdminAuthProvider/AdminAuthProvider";
 import AdminDashboard from "./pages/Admin/AdminDashboard/AdminDashboard";
+import AdminUsersPage from "./pages/Admin/AdminUsersPage/AdminUsersPage";
+import AdminUserProfile from "./pages/Admin/AdminUserProfile/AdminUserProfile";
 
 function App() {
   return (
@@ -43,6 +45,22 @@ function App() {
           element={
             <AdminAuthProvider>
               <AdminDashboard />
+            </AdminAuthProvider>
+          }
+        />
+        <Route
+          path="/admin/users/:id"
+          element={
+            <AdminAuthProvider>
+              <AdminUserProfile  />
+            </AdminAuthProvider>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <AdminAuthProvider>
+              <AdminUsersPage />
             </AdminAuthProvider>
           }
         />
