@@ -48,10 +48,14 @@ function AdminLogin() {
         }
       );
 
-      console.log("پاسخ API:", response.data.token);
-      login(response.data.token);
-      alert("یوزر پسورد با موفقیت ارسال شد!");
-      navigate("/admin/users");
+       const token = response.data.token;
+      if (token) {
+        login(token); // ذخیره توکن در context و localStorage
+        alert("ورود موفقیت‌آمیز بود!");
+        navigate("/admin/users");
+      } else {
+        alert("توکن دریافت نشد، دوباره تلاش کنید.");
+      }
     } catch (error) {
       if (error.response) {
         console.error("خطای API:", error.response.data);
@@ -130,4 +134,5 @@ function AdminLogin() {
     </main>
   );
 }
+
 export default AdminLogin;

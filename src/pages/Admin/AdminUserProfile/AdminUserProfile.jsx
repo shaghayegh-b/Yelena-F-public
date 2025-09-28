@@ -184,10 +184,10 @@ function AdminUserProfile() {
           <h3 className="text-lg font-[500] ">Levels</h3>
           <div className="flex gap-[18px] items-center">
             {[
-              { label: "ActiveUser", level: userProfile.levels[0] || 0 },
-              { label: "Tester", level: userProfile.levels[1] || 0 },
-              { label: "Developer", level: userProfile.levels[2] || 0 },
-              { label: "Investor", level: userProfile.levels[3] || 0 },
+              { label: "ActiveUser", level: userProfile.levels[0].levelNumber || 0 },
+              { label: "Tester", level: userProfile.levels[1].levelNumber || 0 },
+              { label: "Developer", level: userProfile.levels[2].levelNumber || 0 },
+              { label: "Investor", level: userProfile.levels[3].levelNumber || 0 },
             ].map((lvl, i) => (
               <div
                 key={i}

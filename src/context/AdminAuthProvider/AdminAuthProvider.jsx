@@ -6,16 +6,10 @@ const AdminAuthContext = createContext();
 export const useAdminAuth = () => useContext(AdminAuthContext);
 
 export const AdminAuthProvider = ({ children }) => {
-const [token, setToken] = useState(() => {
+  const [token, setToken] = useState(() => {
     const savedToken = localStorage.getItem("admin_token");
     return savedToken ? savedToken : null;
   });
-
-  if (!token) {
-    // اگر توکن موجود نباشه، ریدایرکت به صفحه ورود
-    return <Navigate to="/admin/login" replace />;
-  }
-
 
   const login = (newToken) => {
     setToken(newToken);
@@ -26,6 +20,11 @@ const [token, setToken] = useState(() => {
     setToken(null);
     localStorage.removeItem("admin_token");
   };
+
+  const currentPath = window.location.pathname;
+  if (!token && currentPath !== "/admin/login") {
+    return <Navigate to="/admin/login" replace />;
+  }
 
   return (
     <AdminAuthContext.Provider value={{ token, login, logout }}>
