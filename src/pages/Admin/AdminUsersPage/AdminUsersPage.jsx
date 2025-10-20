@@ -9,7 +9,7 @@ function AdminUsersPage() {
   const { token, logout } = useAdminAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
-const navigate = useNavigate();
+  const navigate = useNavigate();
   useEffect(() => {
     console.log("Admin token:", token);
     setLoading(true);
@@ -77,15 +77,15 @@ const navigate = useNavigate();
             </li>
             <li>
               <NavLink
-                to="/feedback"
+                to="/admin/feedbacks"
                 className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
               >
                 <MdOutlineFeedback
                   size="25"
-                  alt="Bug Report"
+                  alt="feedbacks"
                   className="w-[25px]"
                 />
-                Feedback
+                Feedbacks
               </NavLink>
             </li>
           </ul>
@@ -120,8 +120,9 @@ const navigate = useNavigate();
                         </td>
                         <td className="p-3 text-center">
                           <button
-                          onClick={() => navigate(`/admin/users/${user.id}`)}
-                          className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1 rounded-lg shadow">
+                            onClick={() => navigate(`/admin/users/${user.id}`)}
+                            className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1 rounded-lg shadow"
+                          >
                             ▶ View
                           </button>
                         </td>

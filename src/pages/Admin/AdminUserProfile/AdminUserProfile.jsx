@@ -86,6 +86,19 @@ function AdminUserProfile() {
                 Users
               </NavLink>
             </li>
+            <li>
+              <NavLink
+                to="/admin/feedbacks"
+                className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+              >
+                <MdOutlineFeedback
+                  size="25"
+                  alt="feedbacks"
+                  className="w-[25px]"
+                />
+                Feedbacks
+              </NavLink>
+            </li>
           </ul>
         </aside>
         <main className="AdminUserProfile flex-1 overflow-y-auto p-[30px] relative">
