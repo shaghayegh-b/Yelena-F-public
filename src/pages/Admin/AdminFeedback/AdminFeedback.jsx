@@ -4,6 +4,7 @@ import { HiUsers } from "react-icons/hi";
 import { NavLink } from "react-router-dom";
 import { MdOutlineFeedback } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
+import { AiOutlineExclamationCircle } from "react-icons/ai";
 
 import { useAdminAuth } from "../../../context/AdminAuthProvider/AdminAuthProvider";
 
@@ -65,11 +66,10 @@ function AdminFeedback() {
       // حذف از لیست بعد از ثبت موفق
       setFeedbacks((prev) => prev.filter((item) => item.id !== feedback.id));
     } catch (error) {
-console.log("Server error:", error.response?.data);
+      console.log("Server error:", error.response?.data);
       alert("Error in recording points!");
     } finally {
       setLoading(false);
-
     }
   };
   const [page, setPage] = useState(1);
@@ -131,6 +131,19 @@ console.log("Server error:", error.response?.data);
                   className="w-[25px]"
                 />
                 Feedbacks
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/admin/bugreports"
+                className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+              >
+                <AiOutlineExclamationCircle
+                  size="25"
+                  alt="Bug Report"
+                  className="w-[25px]"
+                />
+                BugReports
               </NavLink>
             </li>
           </ul>

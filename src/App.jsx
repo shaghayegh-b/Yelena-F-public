@@ -16,6 +16,7 @@ import AdminDashboard from "./pages/Admin/AdminDashboard/AdminDashboard";
 import AdminUsersPage from "./pages/Admin/AdminUsersPage/AdminUsersPage";
 import AdminUserProfile from "./pages/Admin/AdminUserProfile/AdminUserProfile";
 import AdminFeedback from "./pages/Admin/AdminFeedback/AdminFeedback";
+import AdminBugReports from "./pages/Admin/AdminBugReports/AdminBugReports";
 
 function App() {
   return (
@@ -70,6 +71,14 @@ function App() {
           element={
             <AdminAuthProvider>
               <AdminFeedback />
+            </AdminAuthProvider>
+          }
+        />
+        <Route
+          path="/admin/bugreports"
+          element={
+            <AdminAuthProvider>
+              <AdminBugReports />
             </AdminAuthProvider>
           }
         />

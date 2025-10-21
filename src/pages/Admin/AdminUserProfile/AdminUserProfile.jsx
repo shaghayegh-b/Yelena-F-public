@@ -18,6 +18,8 @@ import iconFriend from "../../../assets/adminImg/iconFriend.png";
 import { FaArrowLeft, FaBug, FaTasks, FaCog } from "react-icons/fa";
 import { HiUsers } from "react-icons/hi";
 import { MdOutlineFeedback } from "react-icons/md";
+import { AiOutlineExclamationCircle } from "react-icons/ai";
+
 function AdminUserProfile() {
   const { token, logout } = useAdminAuth();
   const { id } = useParams();
@@ -93,10 +95,23 @@ function AdminUserProfile() {
               >
                 <MdOutlineFeedback
                   size="25"
-                  alt="feedbacks"
+                  alt="Bug Report"
                   className="w-[25px]"
                 />
                 Feedbacks
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/admin/bugreports"
+                className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+              >
+                <AiOutlineExclamationCircle
+                  size="25"
+                  alt="Bug Report"
+                  className="w-[25px]"
+                />
+                BugReports
               </NavLink>
             </li>
           </ul>
