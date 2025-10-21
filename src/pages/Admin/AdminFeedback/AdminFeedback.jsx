@@ -19,7 +19,7 @@ function AdminFeedback() {
   useEffect(() => {
     setLoading(true);
     axios
-      .get("https://freebridge.ir/api/AdminPanel/BugReports", {
+      .get("https://freebridge.ir/api/AdminPanel/FeedBacks", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -33,6 +33,7 @@ function AdminFeedback() {
       })
       .finally(() => setLoading(false));
   }, []);
+
   const handleSubmitScore = async (feedback) => {
     const score = scores[feedback.id];
     if (!score) {
@@ -40,34 +41,35 @@ function AdminFeedback() {
       return;
     }
 
-    const body = {
-      userId: feedback.userId,
-      itemId: feedback.id,
-      itemType: "Feedbacks",
-      score: Number(score),
-    };
-
     try {
       setLoading(true);
-      const res = await axios.post(
+      const response = await axios.post(
         "https://freebridge.ir/api/AdminPanel/Users/AddScore",
-        body,
+        {
+          userId: feedback.userId,
+          itemId: feedback.id,
+          itemType: "Feedback",
+          score: Number(score),
+        },
         {
           headers: {
             Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
           },
         }
       );
 
-      console.log("Score submitted successfully:", res.data);
+      console.log("Score submitted successfully:", response.data);
+      alert("Bug report submitted successfully!");
 
       // حذف از لیست بعد از ثبت موفق
       setFeedbacks((prev) => prev.filter((item) => item.id !== feedback.id));
     } catch (error) {
-      console.error("Error submitting score:", error);
-      alert("خطا در ثبت امتیاز!");
+console.log("Server error:", error.response?.data);
+      alert("Error in recording points!");
     } finally {
       setLoading(false);
+
     }
   };
   const [page, setPage] = useState(1);
@@ -131,17 +133,12 @@ function AdminFeedback() {
                 Feedbacks
               </NavLink>
             </li>
-
           </ul>
         </aside>
         {/* AdminFeedback */}
         <main className="AdminFeedback flex-1 overflow-y-auto p-[30px] relative">
           <div className="  flex items-center justify-center">
             <div className="w-[80%] h-full mr-[20px] ">
-              <h1 className="text-[175%] text-[#1cd6ce] font-[600]">
-                Feedbacks
-              </h1>
-
               <div className="w-full flex flex-col items-center justify-center p-6">
                 {/* table */}
                 <table className=" w-full text-left text-white table-fixed bg-[#1e293b]  rounded-2xl shadow-lg p-6 ">
