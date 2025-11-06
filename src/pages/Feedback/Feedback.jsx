@@ -8,19 +8,10 @@ function Feedback() {
 
   const [formData, setFormData] = useState({
     title: "",
-    category: "",
     description: "",
   });
 
-  const categories = [
-    "Public",
-    "CreateToken",
-    "ManageToken",
-    "Tutorial",
-    "Profile",
-    "Leaderboard",
-    "Bug Report",
-  ];
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,20 +24,16 @@ function Feedback() {
     console.log("توکن کاربر:", token);
 
     if (!token) {
-      alert("توکن پیدا نشد، لطفا وارد شوید.");
+      alert("Token not found, please sign in.");
       return;
     }
 
    if (!formData.title.trim()) {
-    alert("برای ارسال باید همه فیلدهارو پر کنی: فیلد Title خالیه، پرش کن");
-    return;
-  }
-  if (!formData.category.trim()) {
-    alert("برای ارسال باید همه فیلدهارو پر کنی: فیلد Category خالیه، پرش کن");
+    alert("You must fill in all fields to submit: Title field is empty, skip it");
     return;
   }
   if (!formData.description.trim()) {
-    alert("برای ارسال باید همه فیلدهارو پر کنی: فیلد Description خالیه، پرش کن");
+    alert("You must fill in all fields to submit: Description field is empty, skip it");
     return;
   }
 
@@ -56,7 +43,6 @@ function Feedback() {
         {
           title: formData.title,
           description: formData.description,
-          categoryName: formData.category,
         },
         {
           headers: {
@@ -67,11 +53,11 @@ function Feedback() {
       );
 
       console.log("پاسخ API:", response.data);
-      alert("فیدبک با موفقیت ارسال شد!");
-      setFormData({ title: "", category: "", description: "" });
+      alert("Feedback sent successfully!");
+      setFormData({ title: "", description: "" });
     } catch (error) {
       console.error("خطا در ارسال فیدبک:", error.response || error.message);
-      alert("خطا در ارسال فیدبک, دوباره تلاش کنید.");
+      alert("Error sending feedback, please try again.");
     }
   };
 
@@ -108,28 +94,7 @@ function Feedback() {
                 onChange={handleChange}
                 className="w-full p-[8px] rounded-sm border-[1px] border-[#313143] bg-[#0b0f2a80] mb-[23px] h-[40px]"
               />
-              <label htmlFor="category" className="mb-[4px] text-[120%]">
-                Category
-              </label>
-              <select
-                id="category"
-                name="category"
-                value={formData.category}
-                onChange={handleChange}
-                className="w-full p-[8px] rounded-sm border-[1px] border-[#313143] bg-[#0b0f2a80] mb-[23px] h-[40px]"
-              >
-                <option
-                  value=""
-                  disabled
-                  hidden
-                  className="mb-[4px] text-[120%]"
-                ></option>
-                {categories.map((cat, index) => (
-                  <option key={index} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
+
               <label htmlFor="description" className="mb-[4px] text-[120%]">
                 Description
               </label>
