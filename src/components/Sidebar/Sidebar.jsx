@@ -18,6 +18,8 @@ import BugReportchild from "../../assets/IconSidebar/BugReportchild.png";
 
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./Sidebar.css";
+import { GrTasks } from "react-icons/gr";
+import { FaTasks } from "react-icons/fa";
 function Sidebar() {
   const [tutorial, setTutorial] = useState(false);
   const location = useLocation();
@@ -136,6 +138,19 @@ function Sidebar() {
             >
               <img src={Leaderboard} alt="Leaderboard" className="w-[25px]" />
               Leaderboard
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/alltask"
+              className="flex items-center gap-[9px]  pr-[17px] pl-[15px] py-[9px] w-[fit-content] rounded-xl cursor-pointer"
+            >
+                <FaTasks
+                size="20"
+                alt="AllTask"
+                className="w-[20px]"
+              />
+              AllTask
             </NavLink>
           </li>
         </ul>

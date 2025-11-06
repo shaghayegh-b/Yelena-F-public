@@ -9,6 +9,8 @@ import BugReport from "./pages/BugReport/BugReport";
 import Feedback from "./pages/Feedback/Feedback";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import LeaderboardPage from "./pages/LeaderboardPage/LeaderboardPage";
+import AllTask from "./pages/AllTask/AllTask";
+
 // Admin pages
 import AdminLogin from "./pages/Admin/AdminLogin/AdminLogin";
 import { AdminAuthProvider } from "./context/AdminAuthProvider/AdminAuthProvider";
@@ -32,6 +34,8 @@ function App() {
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/leaderboard" element={<LeaderboardPage />} />
+        <Route path="/alltask" element={<AllTask />} />
+
         {/* Admin pages */}
         <Route
           path="/admin/login"
@@ -54,7 +58,7 @@ function App() {
           path="/admin/users/:id"
           element={
             <AdminAuthProvider>
-              <AdminUserProfile  />
+              <AdminUserProfile />
             </AdminAuthProvider>
           }
         />
