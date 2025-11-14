@@ -3,8 +3,12 @@ import { useState } from "react";
 import Navbar from "../../components/Navbar/Navbar";
 import Sidebar from "../../components/Sidebar/Sidebar";
 import { connectWallet } from "../../wallet";
-import { tokenFactoryAddress, tokenFactoryABI } from "../../contracts/TokenFactory";
+import {
+  tokenFactoryAddress,
+  tokenFactoryABI,
+} from "../../contracts/TokenFactory";
 import { ethers } from "ethers";
+import { useLogin } from "../../context/LoginProvider/LoginProvider";
 
 function TokenPage() {
   const [walletAddress, setWalletAddress] = useState(null);
@@ -14,10 +18,16 @@ function TokenPage() {
   const [isCreating, setIsCreating] = useState(false);
   const [createdTokenAddress, setCreatedTokenAddress] = useState(null);
   const [statusMsg, setStatusMsg] = useState("");
+  const { token } = useLogin();
 
   // اتصال کیف‌پول (دکمه Connect)
   const handleConnect = async (e) => {
     e && e.preventDefault();
+    if (!token) {
+      alert("اول باید با ایمیل لاگین کنید.");
+      return;
+    }
+
     setIsConnecting(true);
     setStatusMsg("");
 
@@ -78,7 +88,12 @@ function TokenPage() {
       );
 
       // فراخوانی متد createToken در فکتوری
-      const tx = await factoryContract.createToken(name, symbol, decimals, supply);
+      const tx = await factoryContract.createToken(
+        name,
+        symbol,
+        decimals,
+        supply
+      );
       setStatusMsg("تراکنش ارسال شد، لطفاً منتظر تایید بمانید...");
       const receipt = await tx.wait();
 
@@ -99,12 +114,16 @@ function TokenPage() {
 
       if (!tokenAddress) {
         // راه‌حل جایگزین: بررسی رویدادها از طریق provider (اگر لازم شد)
-        setStatusMsg("توکن ساخته شد اما نتوانستم آدرسش را از لاگ‌ها استخراج کنم.");
+        setStatusMsg(
+          "توکن ساخته شد اما نتوانستم آدرسش را از لاگ‌ها استخراج کنم."
+        );
         setIsCreating(false);
         return;
       }
 
       setCreatedTokenAddress(tokenAddress);
+      form.reset();
+
       setStatusMsg(`توکن با موفقیت ساخته شد: ${tokenAddress}`);
 
       // افزودن توکن به MetaMask به صورت خودکار
@@ -118,16 +137,19 @@ function TokenPage() {
               symbol: symbol,
               decimals: decimals,
               // image: "https://your.site/token.png" // اختیاری
-            }
-          }
+            },
+          },
         });
         setStatusMsg((s) => s + " — توکن به MetaMask اضافه شد.");
       } catch (watchErr) {
         // اگر کاربر اضافه کردن را رد کرد یا خطایی بود، فقط اطلاع می‌دهیم
         console.warn("wallet_watchAsset error:", watchErr);
-        setStatusMsg((s) => s + " — افزودن خودکار به MetaMask انجام نشد (کاربر ممکن است رد کرده باشد).");
+        setStatusMsg(
+          (s) =>
+            s +
+            " — افزودن خودکار به MetaMask انجام نشد (کاربر ممکن است رد کرده باشد)."
+        );
       }
-
     } catch (err) {
       console.error("Error creating token:", err);
       setStatusMsg("خطا در ساخت توکن: " + (err?.message || err));
@@ -140,16 +162,14 @@ function TokenPage() {
     <div className="h-screen w-screen flex flex-col text-white">
       {/* Navbar */}
       <Navbar />
-
       {/* main content */}
-      <div className="flex flex-1">
+      <div className="flex flex-1 h-[calc(100vh-180px)] ">
         {/* Sidebar */}
         <Sidebar />
 
         {/* TokenPage */}
-        <main className="flex-1 h-[44rem] overflow-y-auto p-[58px] flex items-center justify-center">
+        <main className="flex-1 overflow-y-auto p-[30px]">
           <div className="Token flex items-start justify-between gap-[45px] w-full">
-
             {/* فرم ساخت توکن */}
             <div className="w-2/5">
               <h2 className="text-[175%] font-bold text-[#1cd6ce]">
@@ -203,12 +223,16 @@ function TokenPage() {
                   {/* دکمه‌ی اتصال کیف‌پول */}
                   <button
                     type="button"
-                    onClick={handleConnect}
-                    disabled={isConnecting}
-                    className="rounded-sm bg-[#0875cc] px-[10px] py-[5px]"
+                    onClick={token ? handleConnect : undefined}
+                    disabled={isConnecting || !token}
+                    className={`rounded-sm w-fit self-center bg-[#0875cc]  py-[5px] ${
+                      !token ? "opacity-50 cursor-not-allowed px-[8px]" : "px-[10px]"
+                    }`}
                   >
-                    {isConnecting
-                      ? "در حال اتصال..."
+                    {!token
+                      ? "You must log in first!"
+                      : isConnecting
+                      ? "Connecting..."
                       : walletAddress
                       ? "Wallet Connected ✅"
                       : "Connect Wallet"}
@@ -217,8 +241,12 @@ function TokenPage() {
                   {/* دکمه‌ی ساخت توکن */}
                   <button
                     type="submit"
-                    disabled={isCreating || !walletAddress}
-                    className="rounded-sm bg-[#1db954] px-[10px] py-[5px]"
+                    disabled={isCreating || !walletAddress || !token}
+                    className={`rounded-sm bg-[#1db954] px-[10px] py-[5px] ${
+                      !walletAddress || !token
+                        ? "opacity-50 cursor-not-allowed"
+                        : ""
+                    }`}
                   >
                     {isCreating ? "در حال ساخت..." : "Create Token"}
                   </button>
