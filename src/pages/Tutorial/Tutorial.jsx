@@ -5,27 +5,27 @@ import Navbar from "../../components/Navbar/Navbar";
 import Sidebar from "../../components/Sidebar/Sidebar";
 
 // Add Metamask
-import browser1 from "../../assets/img tutorial/browser1.png";
-import chrome2 from "../../assets/img tutorial/chrome2.png";
-import chrome3 from "../../assets/img tutorial/chrome3.png";
-import chrome4 from "../../assets/img tutorial/chrome4.png";
+import browser1 from "../../assets/imgTutorial/browser1.png";
+import chrome2 from "../../assets/imgTutorial/chrome2.png";
+import chrome3 from "../../assets/imgTutorial/chrome3.png";
+import chrome4 from "../../assets/imgTutorial/chrome4.png";
 // Create Wallet
-import step1 from "../../assets/img tutorial/step1.png";
-import step2 from "../../assets/img tutorial/step2.png";
-import step31 from "../../assets/img tutorial/step3-1.png";
-import step32 from "../../assets/img tutorial/step3-2.png";
-import step4 from "../../assets/img tutorial/step4.png";
+import step1 from "../../assets/imgTutorial/step1.png";
+import step2 from "../../assets/imgTutorial/step2.png";
+import step31 from "../../assets/imgTutorial/step3-1.png";
+import step32 from "../../assets/imgTutorial/step3-2.png";
+import step4 from "../../assets/imgTutorial/step4.png";
 // Add Sonic
-import FactChecked from "../../assets/img tutorial/IconFactChecked.png";
-import Disclaimer from "../../assets/img tutorial/Disclaimer.png";
+import FactChecked from "../../assets/imgTutorial/IconFactChecked.png";
+import Disclaimer from "../../assets/imgTutorial/Disclaimer.png";
 import { FaStar } from "react-icons/fa";
-import SonicMetaMask from "../../assets/img tutorial/SonicMetaMask.webp";
+import SonicMetaMask from "../../assets/imgTutorial/SonicMetaMask.webp";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
 // Change Chain
-import ChangeChain1 from "../../assets/img tutorial/ChangeChain1.png";
-import ChangeChain2 from "../../assets/img tutorial/ChangeChain2.png";
-import ChangeChain3 from "../../assets/img tutorial/ChangeChain3.png";
+// import ChangeChain1 from "../../assets/imgTutorial/ChangeChain1.png";
+// import ChangeChain2 from "../../assets/imgTutorial/ChangeChain2.png";
+// import ChangeChain3 from "../../assets/imgTutorial/ChangeChain3.png";
 
 function Tutorial() {
   const [chrome, setChrome] = useState(true);
